@@ -7,15 +7,15 @@
 #include <string>
 #include <string_view>
 namespace jishsfirstpersonmod::spectator {
-// ReSkate 20261116 only. Official MSVC /MT release layout, checked against the
+// ReSkate 20261205 only. Official MSVC /MT release layout, checked against the
 // shipped image by tools/audit_spectator_bridge.py. Never invoke its STL ABI.
-inline constexpr std::uintptr_t party_getter=0xb11c00,party_pointer=0x1c8d628;
-inline constexpr std::uintptr_t remote_getter=0xae7220,remote_pointer=0x1c8d430;
-inline constexpr std::uintptr_t render_hook=0xae7410,party_transform_return=0xda7caf,party_fov_return=0xda7ccf;
-inline constexpr std::string_view party_signature="4883ec288b0da6f7420165488b042558000000ba5c020100488b04c88b040239050bba17017f2b488b05fab9";
-inline constexpr std::string_view remote_signature="48895c2410574883ec208b0d80a1450165488b042558000000488b3cc8b85c0201008b04383905ed611a017f34b8200000004869043890030000480305cf611a";
+inline constexpr std::uintptr_t party_getter=0xb1d6c0,party_pointer=0x1d909f8;
+inline constexpr std::uintptr_t remote_getter=0xaf2060,remote_pointer=0x1d90800;
+inline constexpr std::uintptr_t render_hook=0xaf2250,party_transform_return=0xdd2f18,party_fov_return=0xdd2f38;
+inline constexpr std::string_view party_signature="4883ec288b0da676520165488b042558000000ba74060100488b04c88b040239051b3327017f2b488b050a33";
+inline constexpr std::string_view remote_signature="48895c2410574883ec208b0d002d550165488b042558000000488b3cc8b8740601008b043839057de729017f34b82800000048690438900300004803055fe729";
 inline constexpr std::string_view render_signature="48895c240848896c2410565741564883ec204c8bf2488bf1e863050000";
-inline constexpr std::string_view transform_signature="498b8700030000488b542450498bceffd0f30f108c2490020000410f2fc876110f2ff1760c488b0d16d00201e821af0000";
+inline constexpr std::string_view transform_signature="498b8700030000488b542450498bceffd0f30f108c2490020000410f2fc876110f2ff1760c488b0dfd571001e888b20000";
 inline constexpr std::uintptr_t selected_offset=0x3850,epoch_offset=0x3858,published_offset=0x10;
 inline constexpr std::size_t players=250,record_stride=152,remote_stride=912,position_stride=56;
 struct Identity {

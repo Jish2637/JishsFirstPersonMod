@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36.15 - Stale updater jobs
+
+- Skip completed update jobs before parsing old runtime metadata.
+- Allow fresh checks when an uninstalled saved download is incompatible, corrupt or incomplete.
+- Retain saved files and preserve recovery requirements for interrupted installations.
+
 ## 1.36.14 - Updater improvements
 
 - Select the newest compatible stable release from the GitHub release list and request fresh metadata.

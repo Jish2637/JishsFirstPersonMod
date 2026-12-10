@@ -29,7 +29,7 @@ int main(int argc,char** argv){try {
  const auto isolated=install_root/(L"updater-state-"+std::to_wstring(GetTickCount64()));
  write_text(install_root/L"Mods/JishsFirstPersonMod/manifest.json","{\"version_number\":\"1.34.0\"}");
  write_atomic(install_root/L"ReSkate.dll",read_file(std::filesystem::absolute(argv[1])));
- zip_fixture=read_file(std::filesystem::absolute(argv[2]));const auto tag="1.35.0-reskate-20261116";
+ zip_fixture=read_file(std::filesystem::absolute(argv[2]));const auto tag="1.35.0-reskate-20261205";
  json_fixture=std::string("{\"tag_name\":\"")+tag+"\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"name\":\"JishsFirstPersonMod-"+tag+".zip\",\"browser_download_url\":\"https://github.com/Jish2637/JishsFirstPersonMod/releases/download/"+tag+"/JishsFirstPersonMod-"+tag+".zip\",\"size\":"+std::to_string(zip_fixture.size())+",\"digest\":\"sha256:"+sha256(zip_fixture)+"\"}]}";
  write_text(isolated/L"updates/preferences.ini","automatic_check=0\n");
  start(install_root/L"scripts/Custom",isolated);
@@ -46,6 +46,34 @@ int main(int argc,char** argv){try {
  const auto before=calls.load();check();wait();require(calls==before,"check replaced the release bound to a pending job");
  {std::lock_guard guard(mutex);started=false;usable=false;state=Snapshot{};}
  start(install_root/L"scripts/Custom",isolated);require(snapshot().ready && calls==before,"restart lost a verified pending update or made unwanted requests");
+ const auto saved_job=job_path;
+ const auto saved_json=read_file(saved_job/L"release.json");
+ auto restart=[&] {
+  {std::lock_guard guard(mutex);started=false;usable=false;state=Snapshot{};job_path.clear();}
+  start(install_root/L"scripts/Custom",isolated);
+ };
+ auto stale=json_fixture;
+ const auto runtime=stale.find("20261205");
+ require(runtime!=stale.npos,"stale-job fixture missing runtime");
+ stale.replace(runtime,8,"2.1.2");
+ write_text(saved_job/L"release.json",stale);
+ write_text(saved_job/L"result.txt","Installed successfully");
+ restart();
+ require(!snapshot().ready && usable && calls==before,"completed incompatible job blocked updater startup");
+ std::filesystem::remove(saved_job/L"result.txt");
+ restart();
+ require(!snapshot().ready && usable && calls==before,"stale incompatible download blocked updater startup");
+ write_text(saved_job/L"release.json","invalid metadata");
+ restart();
+ require(!snapshot().ready && usable,"corrupt saved download blocked updater startup");
+ check();wait();require(snapshot().available && snapshot().latest=="1.35.0","fresh check failed after stale job");
+ write_text(saved_job/L"transaction.json","{}");
+ restart();
+ require(!usable && !snapshot().ready,"interrupted transaction was silently ignored");
+ std::filesystem::remove(saved_job/L"transaction.json");
+ write_atomic(saved_job/L"release.json",saved_json);
+ restart();
+ require(snapshot().ready && usable,"verified pending update was not restored after stale-job checks");
  automatic(false);require(!snapshot().automatic,"automatic preference update");
  std::cout<<"Disabled/once-per-start checks, manifest versions, decline, offline/check/download cancellation, staging without installation, pending recovery PASS\n";return 0;
  }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

@@ -69,7 +69,7 @@ std::string own_proxy() {
  if(!supported_update_loader(hash))throw std::runtime_error("Unknown dinput8.dll loader; automatic replacement disabled");return hash;
 }
 void verify_runtime() {
- if(sha256(read_file(root/L"ReSkate.dll"))!=supported_update_runtime_sha256)throw std::runtime_error("Only the exact official ReSkate 20261116 runtime is supported");
+ if(sha256(read_file(root/L"ReSkate.dll"))!=supported_update_runtime_sha256)throw std::runtime_error("Only the exact official ReSkate 20261205 runtime is supported");
 }
 void save_preferences() {write_text(data_path/L"preferences.ini",snapshot().automatic?"automatic_check=1\n":"automatic_check=0\n");}
 void check_worker() {
@@ -135,9 +135,25 @@ void start(const fs::path& companion,const fs::path& data,const fs::path& instal
    const auto b=read_file(data_path/L"pending.txt",1024);const std::string name(b.begin(),b.end());
    if(name.starts_with("update-") && name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-")==name.npos) {
     const auto pending=data_path/L"jobs"/fs::u8path(name);safe_path(pending);
-    if(fs::exists(pending/L"release.json") && fs::exists(pending/L"archive.zip")) {
-     const auto json=read_file(pending/L"release.json",1024*1024);auto release=parse_release(std::string(json.begin(),json.end()));
-     if(newer(release,state.installed) || fs::exists(pending/L"transaction.json")){unpack(read_file(pending/L"archive.zip"),release);remote=release;metadata.assign(json.begin(),json.end());job_path=pending;state.ready=true;state.latest=release.version;}
+    const bool recovering=fs::exists(pending/L"transaction.json");
+    const bool completed=fs::exists(pending/L"result.txt");
+    if(recovering || !completed) {
+     try {
+      if(!fs::exists(pending/L"release.json") || !fs::exists(pending/L"archive.zip"))
+       throw std::runtime_error("Saved update files are missing");
+      const auto json=read_file(pending/L"release.json",1024*1024);
+      auto release=parse_release(std::string(json.begin(),json.end()));
+      if(newer(release,state.installed) || recovering) {
+       unpack(read_file(pending/L"archive.zip"),release);
+       remote=release;metadata.assign(json.begin(),json.end());job_path=pending;
+       state.ready=true;state.latest=release.version;
+      }
+     } catch(const std::exception& error) {
+      // An interrupted replacement still requires recovery. A stale download
+      // can be ignored while fresh checks proceed, with its files retained.
+      if(recovering)throw;
+      log(std::string("Ignoring saved update download: ")+error.what());
+     }
     }
    }
   }

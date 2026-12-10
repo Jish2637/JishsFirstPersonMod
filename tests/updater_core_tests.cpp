@@ -30,7 +30,7 @@ Bytes zip(const std::map<std::string,Bytes>& contents) {
  }
  return result;
 }
-Release release(const Bytes& b) {Release r;r.version="1.35.0";r.tag=r.version+"-reskate-20261116";r.size=b.size();r.digest="sha256:"+sha256(b);r.url="https://github.com/Jish2637/JishsFirstPersonMod/releases/download/"+r.tag+"/JishsFirstPersonMod-"+r.tag+".zip";return r;}
+Release release(const Bytes& b) {Release r;r.version="1.35.0";r.tag=r.version+"-reskate-20261205";r.size=b.size();r.digest="sha256:"+sha256(b);r.url="https://github.com/Jish2637/JishsFirstPersonMod/releases/download/"+r.tag+"/JishsFirstPersonMod-"+r.tag+".zip";return r;}
 std::string metadata(const Release& r) {
  return "{\"tag_name\":\""+r.tag+"\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"name\":\"JishsFirstPersonMod-"+r.tag+".zip\",\"browser_download_url\":\""+r.url+"\",\"digest\":\""+r.digest+"\",\"size\":"+std::to_string(r.size)+"}]}";
 }
@@ -42,10 +42,10 @@ int main(int argc,char** argv){try {
  require(version("1.10.0")>version("1.9.9"),"numeric semantic order");
  for(const char* s:{"","1.35","1.35.0-test","01.35.0","v1.35.0","1.-1.0","1.9999999.0"})rejects([&]{version(s);},"invalid version accepted");
  auto change=[&](std::string a,std::string b){auto text=json;const auto at=text.find(a);require(at!=text.npos,"fixture replacement");text.replace(at,a.size(),b);return text;};
- for(const auto& text:{std::string("[]"),change("\"draft\":false","\"draft\":true"),change("\"prerelease\":false","\"prerelease\":true"),change("20261116","2.1.0"),change("20261116","2.1.1"),change("https://github.com/","https://evil.example/"),change("sha256:","sha512:"),change(".zip\"","-source.zip\"")})rejects([&]{parse_release(text);},"unsafe metadata accepted");
- auto older=remote;older.version="1.34.9";older.tag=older.version+"-reskate-20261116";
+ for(const auto& text:{std::string("[]"),change("\"draft\":false","\"draft\":true"),change("\"prerelease\":false","\"prerelease\":true"),change("20261205","2.1.0"),change("20261205","2.1.1"),change("https://github.com/","https://evil.example/"),change("sha256:","sha512:"),change(".zip\"","-source.zip\"")})rejects([&]{parse_release(text);},"unsafe metadata accepted");
+ auto older=remote;older.version="1.34.9";older.tag=older.version+"-reskate-20261205";
  older.url="https://github.com/Jish2637/JishsFirstPersonMod/releases/download/"+older.tag+"/JishsFirstPersonMod-"+older.tag+".zip";
- const auto foreign=change("20261116","20261201");
+ const auto foreign=change("20261205","20261201");
  const auto draft=change("\"draft\":false","\"draft\":true");
  std::string chosen;
  require(compatible_release("["+foreign+","+metadata(older)+","+json+","+draft+"]",&chosen).version=="1.35.0","newest compatible stable release not selected");

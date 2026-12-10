@@ -84,8 +84,8 @@ Release parse_release(const std::string& json) {
  if(json.size()>1024*1024)bad("Release response is too large");rapidjson::Document d;d.Parse(json.data(),json.size());
  if(d.HasParseError() || !d.IsObject() || !d.HasMember("draft") || !d["draft"].IsBool() || d["draft"].GetBool() ||
     !d.HasMember("prerelease") || !d["prerelease"].IsBool() || d["prerelease"].GetBool())bad("Not a stable published release");
- Release r;r.tag=field(d,"tag_name");const std::string suffix="-reskate-20261116";
- if(!r.tag.ends_with(suffix))bad("Latest release is not for ReSkate 20261116");r.version=r.tag.substr(0,r.tag.size()-suffix.size());version(r.version);
+ Release r;r.tag=field(d,"tag_name");const std::string suffix="-reskate-20261205";
+ if(!r.tag.ends_with(suffix))bad("Latest release is not for ReSkate 20261205");r.version=r.tag.substr(0,r.tag.size()-suffix.size());version(r.version);
  if(!d.HasMember("assets") || !d["assets"].IsArray())bad("Release assets are missing");
  const std::string name="JishsFirstPersonMod-"+r.tag+".zip";unsigned matches{};
  for(const auto& a:d["assets"].GetArray()) {
@@ -109,7 +109,7 @@ Release compatible_release(const std::string& json, std::string* selected_metada
  for(const auto& entry:releases.GetArray()) {
   if(!entry.IsObject() || !entry.HasMember("tag_name") || !entry["tag_name"].IsString())continue;
   const auto tag=field(entry,"tag_name");
-  if(!tag.ends_with("-reskate-20261116"))continue;
+  if(!tag.ends_with("-reskate-20261205"))continue;
   if(!entry.HasMember("draft") || !entry["draft"].IsBool() || entry["draft"].GetBool() ||
      !entry.HasMember("prerelease") || !entry["prerelease"].IsBool() || entry["prerelease"].GetBool())continue;
   rapidjson::StringBuffer buffer;
@@ -123,7 +123,7 @@ Release compatible_release(const std::string& json, std::string* selected_metada
    found=true;
   }
  }
- if(!found)bad("No stable update for ReSkate 20261116 was found");
+ if(!found)bad("No stable update for ReSkate 20261205 was found");
  if(selected_metadata)*selected_metadata=std::move(metadata);
  return selected;
 }

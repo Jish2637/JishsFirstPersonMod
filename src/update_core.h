@@ -6,7 +6,7 @@
 #include <array>
 #include <cstdint>
 namespace jishsfirstpersonmod::updates {
-inline constexpr char supported_update_runtime_sha256[]="bb3a36fef26c0c779159a76b6a75669aeb8797a3192a2ab11c68b7b099c87969";
+inline constexpr char supported_update_runtime_sha256[]="2d2cb32fcfc237d989aa8002b130a59d0afa17c5f12505fc3a27f885ccd55b7d";
 using Bytes=std::vector<unsigned char>;
 inline constexpr std::size_t archive_limit=64*1024*1024,expanded_limit=128*1024*1024;
 struct HttpsRequest {std::wstring host,target;};

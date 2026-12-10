@@ -1,6 +1,6 @@
-# Jish's First Person Mod 1.36.14 - ReSkate 20261116
+# Jish's First Person Mod 1.36.15 - ReSkate 20261116
 
-Updater improvements for ReSkate Build 20261116. Update checks start in the DLL startup worker before waiting for ReSkate initialization. The checker selects the newest compatible stable release from the GitHub release list.
+Updater startup patch for ReSkate Build 20261116. Completed jobs and stale or corrupt saved downloads no longer block fresh update checks. Interrupted installation transactions continue to require recovery.
 
 To check and install updates with Skate closed, run scripts/Custom/FirstPerson/updater/FirstPersonUpdater.exe. The standalone updater asks before installation and verifies the release package. Recent published loader hashes are recognized.
 
@@ -8,7 +8,7 @@ Close Skate and back up your current mod and dinput8.dll. Extract the complete r
 
 Required ReSkate.dll SHA-256: `bb3a36fef26c0c779159a76b6a75669aeb8797a3192a2ab11c68b7b099c87969`. Runtime support is pinned to this exact official release.
 
-Release build and all 51 automated tests pass; detailed results are recorded in docs/CTEST_1.36.14.txt. The offline audit verifies 33 native function entries, 68 compiled layout fields/sizes, globals and call relationships; separate game code/vtable, collision and emote checks also pass. The user confirmed the updater worked. The validation checklist covers additional hardware-specific checks.
+Release build and all 51 automated tests pass; detailed results are recorded in docs/CTEST_1.36.15.txt. The offline audit verifies 33 native function entries, 68 compiled layout fields/sizes, globals and call relationships; separate game code/vtable, collision and emote checks also pass. The user confirmed the updater worked. The validation checklist covers additional hardware-specific checks.
 
 See [audit details](docs/MIGRATION_20261116.md) and [installation/testing](docs/VALIDATION_20261116.md). Historical documents retain their original version pins.
 

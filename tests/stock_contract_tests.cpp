@@ -30,11 +30,11 @@ int main() {
     }
     for(const auto& profile:contracts) {
         selected=&profile;
-        if(uses_v20261116_layout(&profile)) {
-            require(native_sampler_rva()==0xdb43a0 && console_queue_rva()==0x99bbc0,"20261116 function mapping");
-            require(callbacks_offset()==0xac8 && model_offset()==0xaf8 && bindings_model_offset()==0x6018,"20261116 model mapping");
-            require(debug_status_offset()==496 && camera_issue_offset()==160,"20261116 debug strings mapping");
-            require(to_native({first_person,true,0}).action==13 && to_native({reset,false,0}).action==34,"20261116 action mapping");
+        if(uses_v20261205_layout(&profile)) {
+            require(native_sampler_rva()==0xddf970 && console_queue_rva()==0x99dc90,"20261205 function mapping");
+            require(callbacks_offset()==0xfd0 && model_offset()==0x1000 && bindings_model_offset()==0x6018,"20261205 model mapping");
+            require(debug_status_offset()==496 && camera_issue_offset()==160,"20261205 debug strings mapping");
+            require(to_native({first_person,true,0}).action==13 && to_native({reset,false,0}).action==34,"20261205 action mapping");
             selected=nullptr;continue;
         }
         if(uses_v211_layout(&profile)) {
